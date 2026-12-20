@@ -1,0 +1,19 @@
+{
+  "name": "Scholarship Radar – My Funding Plan 2027",
+  "short_name": "Funding Plan",
+  "description": "Your personal plan for fully funded Master's and PhD study in South Korea, Malaysia and Thailand.",
+  "id": "/scholarship-radar-plan/",
+  "start_url": "/scholarship-radar-plan/",
+  "scope": "/scholarship-radar-plan/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f9fc",
+  "theme_color": "#1f4e79",
+  "lang": "en",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
