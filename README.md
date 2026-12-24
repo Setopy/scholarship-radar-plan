@@ -1,6 +1,6 @@
-# Scholarship Radar – My Funding Plan 2027
+# SkolarshipRadar – My Funding Plan 2027
 
-A static lookup page where each Scholarship Radar applicant opens their own funding plan
+A static lookup page where each SkolarshipRadar applicant opens their own funding plan
 (fully funded Master's/PhD options in South Korea, Malaysia and Thailand, plus suggested supervisors)
 by entering the phone number they gave on the form and one of their names.
 

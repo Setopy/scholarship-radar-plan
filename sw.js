@@ -1,4 +1,4 @@
-// Scholarship Radar service worker: keeps the app shell available offline.
+// SkolarshipRadar service worker: keeps the app shell available offline.
 // Plan data (data/, files/) is never cached, so updates and privacy are unaffected.
 const CACHE = "sr-shell-v1";
 const SHELL = ["./", "index.html", "style.css", "app.js", "public.json", "privacy.html",

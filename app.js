@@ -1,5 +1,5 @@
 "use strict";
-// Scholarship Radar plan lookup. Everything runs in the browser:
+// SkolarshipRadar plan lookup. Everything runs in the browser:
 // phone/email + a name -> PBKDF2 -> (lookup id, AES key) -> fetch one shard -> decrypt.
 const COUNTRIES = ["South Korea", "Malaysia", "Thailand"];
 const STEPS = [
@@ -70,6 +70,14 @@ function render(p) {
     <p id="dlmsg" class="msg" role="status" aria-live="polite"></p>
   </div>`;
 
+  if (p.cv) {
+    const li = (xs) => `<ol>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`;
+    h += `<div class="card"><h2>Based on your CV</h2>
+      <p><b>What stands out:</b> ${esc(p.cv.good)}</p>
+      <p><b>Topic to write to professors about:</b> ${esc(p.cv.topic)}</p>
+      <h3>Fix these in your CV first</h3>${li(p.cv.fix || [])}
+      ${p.cv.start && p.cv.start.length ? `<h3>Start with these scholarships</h3>${li(p.cv.start)}` : ""}</div>`;
+  }
   h += `<div class="card"><h2>Scholarships you can target</h2>
     <p class="muted">Ordered by priority. "Minimum class" is guidance converted to Nigerian degree classes; the official rules always win.</p>`;
   h += `<div class="cols">`;
@@ -121,7 +129,7 @@ async function downloadPdf(p) {
     const url = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = `Scholarship-Radar-Funding-Plan-${p.id}.pdf`;
+    a.download = `SkolarshipRadar-Funding-Plan-${p.id}.pdf`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     msg.textContent = "";
