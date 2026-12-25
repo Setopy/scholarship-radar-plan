@@ -20,6 +20,22 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? esc(u) : "");
 
+// Weak mobile connections: give each request 20 seconds and try three times.
+class NetError extends Error {}
+async function getJson(url, opts) {
+  for (let i = 0; ; i++) {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+    try {
+      const res = await fetch(url, { ...opts, signal: c.signal });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    } catch (err) {
+      if (i >= 2) throw new NetError(String(err));
+      await new Promise((r) => setTimeout(r, 1000 * (i + 1)));
+    } finally { clearTimeout(t); }
+  }
+}
+
 function normIdent(v) {
   v = v.trim().toLowerCase();
   if (v.includes("@")) return v;
@@ -42,7 +58,7 @@ async function derive(secret) {
 
 async function openPlan(ident, name) {
   const { lookup, key } = await derive(`${ident}|${name}`);
-  const shard = await (await fetch(`data/${lookup.slice(0, 2)}.json`, { cache: "no-store" })).json();
+  const shard = await getJson(`data/${lookup.slice(0, 2)}.json`, { cache: "no-store" });
   const blob = shard[lookup];
   if (!blob) return null;
   const raw = Uint8Array.from(atob(blob), (c) => c.charCodeAt(0));
@@ -146,11 +162,13 @@ $("form").addEventListener("submit", async (e) => {
   if (name.length < 2) { msg.textContent = "Please enter your first name."; return; }
   btn.disabled = true; msg.style.color = ""; msg.textContent = "Checking…";
   try {
-    PUB = PUB || await (await fetch("public.json")).json();
+    PUB = PUB || await getJson("public.json");
     const plan = await openPlan(ident, name);
     if (plan) { msg.textContent = ""; render(plan); }
-    else msg.textContent = "We couldn't find a plan for those details. Check the phone number and try another of your names, spelt as on the form.";
+    else msg.textContent = "We couldn't find a plan for those details. Check the phone number or email, and try another of your names, spelt as on the form.";
   } catch (err) {
-    msg.textContent = "Something went wrong loading your plan. Please check your connection and try again.";
+    msg.textContent = err instanceof NetError
+      ? "This phone could not reach the website, so your details have not been checked yet. Switch between Wi-Fi and mobile data, turn off any VPN, and try again."
+      : "Something went wrong opening your plan. Please update your browser or try another phone, then try again.";
   } finally { btn.disabled = false; }
 });

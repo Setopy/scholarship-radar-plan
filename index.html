@@ -24,10 +24,10 @@
 <main class="wrap">
   <section id="login" class="card">
     <h2>Open your plan</h2>
-    <p class="muted">Enter the phone number you gave on the SkolarshipRadar form, and your first name.</p>
+    <p class="muted">Enter the phone number or email you gave on the SkolarshipRadar form, and your first name.</p>
     <form id="form" autocomplete="off">
-      <label>Phone number
-        <input id="phone" type="tel" inputmode="tel" placeholder="e.g. 0803 123 4567" required>
+      <label>Phone number or email
+        <input id="phone" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. 0803 123 4567 or name@gmail.com" required>
       </label>
       <label>First name
         <input id="first" type="text" placeholder="e.g. Precious" required>
@@ -40,7 +40,8 @@
       <ul>
         <li>Use the same phone number you typed on the form. The country code is optional.</li>
         <li>Any one of your names works (first name, middle name or surname), spelt as on the form.</li>
-        <li>If you gave only an email on the form, type your email in the phone box instead.</li>
+        <li>If the phone number does not work, try your email address in the same box.</li>
+        <li>If the page says it cannot connect, switch between Wi-Fi and mobile data, or try another phone.</li>
       </ul>
     </details>
     <p class="fine">Your details are checked on this device only. They are not sent or stored anywhere.</p>
